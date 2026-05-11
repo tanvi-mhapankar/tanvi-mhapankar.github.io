@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanvi Mhapankar — Cognitive Researcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fafaf9;
+      --bg-secondary: #f3f2ef;
+      --text-primary: #1a1a18;
+      --text-secondary: #5a5a56;
+      --text-tertiary: #9a9a94;
+      --border: rgba(0,0,0,0.1);
+      --border-secondary: rgba(0,0,0,0.18);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141412;
+        --bg-secondary: #1e1e1b;
+        --text-primary: #f0efe8;
+        --text-secondary: #a0a09a;
+        --text-tertiary: #606058;
+        --border: rgba(255,255,255,0.1);
+        --border-secondary: rgba(255,255,255,0.18);
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 0.5px solid var(--border);
+      margin-bottom: 4rem;
+    }
+
+    .nav-name {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--text-tertiary);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* HERO */
+    .hero { margin-bottom: 4.5rem; }
+
+    .section-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-tag::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 0.5px;
+      background: var(--border-secondary);
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 52px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      max-width: 560px;
+      font-weight: 400;
+    }
+
+    .hero-sub strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* DIVIDER */
+    .divider {
+      height: 0.5px;
+      background: var(--border);
+      margin: 3.5rem 0;
+    }
+
+    /* SECTIONS */
+    section { margin-bottom: 0; }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 0.5px;
+      background: var(--border-secondary);
+    }
+
+    /* RESEARCH STATEMENT */
+    .research-statement {
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--text-secondary);
+      padding: 1.5rem 1.75rem;
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg-secondary);
+      margin-bottom: 1.75rem;
+    }
+
+    /* INTEREST GRID */
+    .interest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+
+    .interest-card {
+      padding: 1.1rem 1.25rem;
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      transition: border-color 0.2s;
+    }
+
+    .interest-card:hover { border-color: var(--border-secondary); }
+
+    .interest-icon {
+      font-size: 20px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .interest-title {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 5px;
+      color: var(--text-primary);
+    }
+
+    .interest-desc {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      line-height: 1.6;
+    }
+
+    /* ABOUT */
+    .about-text {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-secondary);
+    }
+
+    .about-text + .about-text { margin-top: 1.1rem; }
+
+    /* CONTACT */
+    .contact-intro {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border: 0.5px solid var(--border-secondary);
+      border-radius: 100px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.04em;
+      transition: border-color 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+
+    .contact-chip:hover {
+      border-color: var(--text-tertiary);
+      color: var(--text-primary);
+    }
+
+    .contact-chip i { font-size: 15px; }
+
+    /* FOOTER */
+    footer {
+      margin-top: 4rem;
+      padding: 2rem 0;
+      border-top: 0.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      letter-spacing: 0.06em;
+    }
+
+    /* PROJECTS */
+    .project {
+      padding: 1.5rem 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .project:last-child { border-bottom: none; }
+
+    .project-number {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .project-desc {
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--text-secondary);
+    }
+
+    .project-desc a {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-decoration-color: var(--border-secondary);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.2s;
+    }
+
+    .project-desc a:hover { text-decoration-color: var(--text-primary); }
+
+    /* MOBILE */
+    @media (max-width: 520px) {
+      .container { padding: 0 1.25rem; }
+      nav { margin-bottom: 2.5rem; }
+      .nav-links { gap: 1.25rem; }
+      .hero { margin-bottom: 3rem; }
+      .divider { margin: 2.5rem 0; }
+      .interest-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <nav>
+      <a href="#" class="nav-name">T.Mhapankar</a>
+      <ul class="nav-links">
+        <li><a href="#about">about</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero">
+      <div class="section-tag">cognitive researcher</div>
+      <h1>Tanvi Mhapankar</h1>
+      <p class="hero-sub">
+        Broadly, I am interested in tech-human interaction, where my line of work focuses on how tech-driven changes impact cognitive processes. Specifically, using computational and behavioral tools, I want to understand changes in attention and working memory processes — and build my research toward understanding how AI models are, or are not, cognitively aligned.
+      </p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="projects">
+      <div class="section-label">current projects</div>
+
+      <div class="project">
+        <div class="project-number">01</div>
+        <div class="project-title">Understanding Visuo-Spatial Working Memory in LLMs</div>
+        <p class="project-desc">
+          In collaboration with <a href="https://www.linkedin.com/in/sparsh-rawlani/" target="_blank" rel="noopener">Sparsh Rawlani</a>, this research aims to rigorously evaluate the visuo-spatial working memory and sequential retention capabilities of Vision-Language Models (VLMs) by adapting the human Corsi block-tapping task. By removing textual shortcuts — such as embedding numbers within the images — and requiring the model to output spatial coordinates from blank grids, the test forces the architecture to rely entirely on its visual encoder and attention mechanisms to track abstract geometry over time.
+        </p>
+      </div>
+
+      <div class="project">
+        <div class="project-number">02</div>
+        <div class="project-title">The Impact of Fast-Paced Screen Media on Executive Functioning</div>
+        <p class="project-desc">
+          Pacing, a formal feature of media, has shown immediate, long-term negative effects on children's executive functioning. However, given the substantial time this population is exposed to fast-paced media, surprisingly little is explored about its impact on executive functioning (EF), including inhibitory control, working memory, and cognitive flexibility. Owing to this, participants were recruited from undergraduate classes from West Texas A&M University, where they watched 9-minute video clips depending on the slow and fast-paced condition. The participants then were administered the EF tasks (Stroop, Backward Digit Span, and Wisconsin Card Sorting Task). Findings suggest that pacing does not affect EF, implying that there is a differential impact of pacing in young adults compared to children. This study is one of the firsts to suggest findings in the direction of effects of pacing and EF in the young adult population, allowing further research on these lines. Currently, this study is being extended by using computational tools to understand the impact of screen media on these cognitive processes.
+        </p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="about">
+      <div class="section-label">about</div>
+      <p class="about-text">
+        Currently a Research Technician at Brain Game Center (BGC), Northeastern University, and a Masters in Psychology, my experience spans managing the full spectrum of research coordination for clinical trials at BGC and conducting independent research focusing on cognitive processes and LLMs. Under my belt, I also hold teaching and leadership experience.
+      </p>
+      <p class="about-text" style="margin-top: 1.1rem;">
+        Please look at my <a href="Tanvi_Mhapankar_CV.pdf" target="_blank" style="color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--border-secondary); text-underline-offset: 3px;">CV</a> for my detailed background.
+      </p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="contact">
+      <div class="section-label">contact</div>
+      <p class="contact-intro">
+        I am open to collaborations, networking, and meeting with people from different walks of life! Please feel free to send me an <a href="mailto:tanvimhapankar@gmail.com" style="color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--border-secondary); text-underline-offset: 3px;">email</a> or reach me on <a href="https://www.linkedin.com/in/tanvi-mhapankar-0a4543195/" target="_blank" rel="noopener" style="color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--border-secondary); text-underline-offset: 3px;">LinkedIn</a>.
+      </p>
+      <div class="contact-row">
+        <a class="contact-chip" href="mailto:tanvimhapankar@gmail.com">
+          <i class="ti ti-mail" aria-hidden="true"></i>
+          email
+        </a>
+        <a class="contact-chip" href="https://www.linkedin.com/in/tanvi-mhapankar-0a4543195/" target="_blank" rel="noopener">
+          <i class="ti ti-brand-linkedin" aria-hidden="true"></i>
+          linkedin
+        </a>
+        <a class="contact-chip" href="Tanvi_Mhapankar_CV.pdf" target="_blank">
+          <i class="ti ti-file-cv" aria-hidden="true"></i>
+          cv
+        </a>
+        <a class="contact-chip" href="https://scholar.google.com" target="_blank" rel="noopener">
+          <i class="ti ti-brand-google-scholar" aria-hidden="true"></i>
+          scholar
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span class="footer-text">tanvi mhapankar — 2026</span>
+      <span class="footer-text">cognitive science</span>
+    </footer>
+
+  </div>
+</body>
+</html>
